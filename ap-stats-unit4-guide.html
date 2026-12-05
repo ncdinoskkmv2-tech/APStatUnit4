@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Stats Unit 4: Probability Study Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--ink:#16213a;--mut:#5b6784;--acc:#2557d6;--tint:#e8eefc;--ok:#16794c;--bad:#b42318;--line:#d9e0ee;--wb:#fff4e5;--wi:#8a4b00;--cb:#eaf7f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1526;--card:#172038;--ink:#e8ecf8;--mut:#9aa6c4;--acc:#7ba0ff;--tint:#1f2c52;--ok:#4fd18b;--bad:#ff8a80;--line:#2a3558;--wb:#3a2a12;--wi:#ffc27a;--cb:#14301f}}
+:root[data-theme="dark"]{--bg:#0f1526;--card:#172038;--ink:#e8ecf8;--mut:#9aa6c4;--acc:#7ba0ff;--tint:#1f2c52;--ok:#4fd18b;--bad:#ff8a80;--line:#2a3558;--wb:#3a2a12;--wi:#ffc27a;--cb:#14301f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.2}
+nav{position:fixed;top:0;bottom:0;left:0;width:270px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 24px;z-index:20}
+nav h1{font-size:19px;margin:0 0 4px}
+nav small{color:var(--mut);display:block;margin-bottom:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+nav h3{font-size:14px;margin:16px 0 4px;color:var(--mut)}
+nav a{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--tint)}
+nav a.on{background:var(--acc);color:#fff}
+nav a b{color:var(--ok);font-weight:600}nav a.on b{color:#fff}
+main{margin-left:270px;padding:36px 32px 80px;max-width:860px}
+#menu{display:none}
+h2{font-size:30px;margin:0 0 12px}
+.box{background:var(--tint);border-left:4px solid var(--acc);padding:10px 16px;border-radius:6px;margin:14px 0;font-size:18px}
+.warn{background:var(--wb);color:var(--wi);padding:10px 14px;border-radius:6px}
+.calc{background:var(--cb);border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px}
+details{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--tint)}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+.done{margin-top:24px;background:var(--acc);color:#fff;border-color:var(--acc)}
+.f{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.f label{display:flex;flex-direction:column;font-size:14px;color:var(--mut)}
+.f input{width:90px}
+.res{font-size:22px;font-weight:600;margin:8px 0}
+.ch{display:flex;align-items:flex-end;height:130px;gap:1px;border-bottom:1px solid var(--line);margin:10px 0}
+.ch i{flex:1;background:var(--line);min-width:2px}.ch i.in{background:var(--acc)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.q button{display:block;width:100%;text-align:left;margin:6px 0}
+.q .r{background:var(--cb);border-color:var(--ok)}.q .w{border-color:var(--bad)}
+.ex{color:var(--mut);margin:6px 0 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:800px){nav{transform:translateX(-100%);transition:transform .2s;width:80%}nav.open{transform:none}main{margin-left:0;padding:calc(64px) 18px 70px}
+#menu{display:block;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:40}}
+@media (prefers-reduced-motion:reduce){nav{transition:none}}
+</style>
+</head>
+<body>
+<button id="menu" aria-label="Open menu">Menu</button>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+var SEC=["Probability basics","Combining events","Random variables","Geometric model","Binomial model","Quick reference"];
+function pg(id,s,t,plain,box,ex,warn,calc){return{id:id,s:s,t:t,h:"<p>"+plain+"</p><div class=box>"+box+"</div><details><summary>Worked example</summary>"+ex+"</details><p class=warn><b>Watch out:</b> "+warn+"</p>"+(calc?"<p class=calc><b>TI-Nspire CX II:</b> "+calc+"</p>":"")}}
+var P=[
+pg("prob",0,"Probability and the Law of Large Numbers","Probability is a number from 0 (never happens) to 1 (always happens) that says how likely an event is. When all outcomes are equally likely, count the outcomes you want and divide by all the outcomes. The Law of Large Numbers says that if you repeat something many times, the fraction of times it happens settles toward the true probability.","P(A) = (outcomes in A) ÷ (all possible outcomes)<br>0 ≤ P(A) ≤ 1 and P(all outcomes) = 1","A wheel has 12 equal slices and 2 are blue. P(blue) = 2/12 ≈ 0.167.","Five heads in a row does not make tails “due.” The law only describes the long run, never the next flip."),
+pg("comp",0,"Complement and “at least one”","The complement of an event is “it does not happen.” The two together always make 1, so you can find a hard probability by finding its opposite.","P(not A) = 1 − P(A)","Roll a die 4 times. P(no 6s) = (5/6)<sup>4</sup> ≈ 0.482. So P(at least one 6) = 1 − 0.482 = 0.518.","Whenever you see “at least one,” think 1 − P(none)."),
+pg("add",0,"Addition rule (“or”)","“A or B” means at least one of them happens. If the events can’t happen together (disjoint), just add. If they can overlap, the overlap got counted twice, so subtract it once.","Disjoint: P(A or B) = P(A) + P(B)<br>Any events: P(A or B) = P(A) + P(B) − P(A and B)","39% of homes own a dog, 34% own a cat, and 60% own at least one. Both: 39 + 34 − 60 = 13%.","Don’t add probabilities unless the events are disjoint, or you subtract the overlap."),
+pg("mult",0,"Multiplication rule (“and”)","Two events are independent when one happening does not change the chance of the other (like two spins of a wheel). For independent events, multiply.","Independent: P(A and B) = P(A) × P(B)","P(red) = 6/12. Two spins both red: 0.5 × 0.5 = 0.25.","Disjoint is not the same as independent. If A and B are disjoint, knowing A happened tells you B didn’t, so they are dependent."),
+pg("cond",1,"Conditional probability","P(B | A) means “the chance of B, given that A already happened.” You shrink your world down to just the A outcomes, then ask how many of those are B.","P(B | A) = P(A and B) ÷ P(A)<br>General multiplication: P(A and B) = P(A) × P(B | A)","Of 199 females in a class, 125 ate breakfast. P(breakfast | female) = 125/199 ≈ 0.628.","The bottom number is the “given” group, not the total of the whole table."),
+pg("indep",1,"Checking independence","A and B are independent if knowing A doesn’t change the chance of B. To check, compute both numbers and compare.","Independent if P(B | A) = P(B)","P(breakfast) = 191/331 ≈ 0.577, but P(breakfast | female) ≈ 0.628. They differ, so breakfast and sex do not look independent.","Always write both numbers and say whether they match. Don’t just say “they seem different.”"),
+pg("tree",1,"Tree diagrams","A tree shows steps in order. Each branch has a probability. Multiply along a path to get “this and then that,” then add the paths that fit your question.","Multiply along branches, add across paths.<br>All end paths add to 1.","Chips come from A (10%, 4% defective), B (20%, 2%), C (70%, 0.5%).<br>P(defective) = 0.1(0.04) + 0.2(0.02) + 0.7(0.005) = 0.004 + 0.004 + 0.0035 = 0.0115.","Branches after the first step are conditional (for example, “defective given A”), so they don’t have to match each other."),
+pg("rev",1,"Reversing the conditioning (Bayes)","Sometimes you know P(defective | from B) but need P(from B | defective). Use the tree: the path you care about divided by all paths that fit the given.","P(A | B) = P(A and B) ÷ P(B)","P(from B | defective) = 0.004 ÷ 0.0115 ≈ 0.348.","P(B | A) and P(A | B) are almost never equal. Read the “given” carefully."),
+pg("ev",2,"Expected value","A random variable is a number that comes from a random outcome. Its expected value is the long-run average. Multiply each value by its probability and add.","E(X) = Σ x · P(x)","Win $10 with probability 0.2, lose $2 with probability 0.8. E = 10(0.2) + (−2)(0.8) = $0.40.","Check that all the probabilities add to 1 first.","Put values in column A and probabilities in column B of a Lists &amp; Spreadsheet page (name them x and p). In Calculator, type sum(x·p)."),
+pg("sd",2,"Standard deviation of X","The standard deviation tells you how far X typically lands from its average. Find each value’s distance from the mean, square it, weight it by its probability, add, then take the square root.","Var(X) = Σ (x − μ)² · P(x)<br>SD = √Var(X)","Continuing the last example (μ = 0.4): (9.6)²(0.2) + (−2.4)²(0.8) = 18.432 + 4.608 = 23.04. SD = 4.8.","Don’t forget the square root at the end."),
+pg("comb",2,"Combining random variables","Adding a number to X moves the mean but not the spread. Multiplying X by a scales both. For sums and differences of independent variables, means add (or subtract) but variances always add.","E(aX + b) = aE(X) + b &nbsp; SD(aX + b) = |a|·SD(X)<br>E(X ± Y) = E(X) ± E(Y)<br>Var(X ± Y) = Var(X) + Var(Y)","X has mean 5, SD 3. Y has mean 2, SD 4. X + Y: mean 7, SD = √(9 + 16) = 5. X − Y: mean 3, SD still 5.","Add variances, not standard deviations. And even for X − Y you add the variances. If X and Y are Normal, X + Y is Normal too."),
+pg("geo",3,"Geometric model","Use it when you keep trying until the first success. Each try has the same chance p, and tries are independent. X counts which try gets the first success.","P(X = k) = q<sup>k−1</sup> · p &nbsp; (q = 1 − p)<br>Mean = 1/p","A store sells a magazine to 15% of customers. First sale on the 8th customer: 0.85<sup>7</sup> × 0.15 ≈ 0.048.<br>First sale within 5 customers: 1 − 0.85<sup>5</sup> ≈ 0.556.","Geometric has no fixed number of trials. If the number of trials is fixed, it’s binomial.","Geometric Pdf gives P(X = k) and Geometric Cdf gives P(X ≤ k). Fields: Prob Success, X Value (Cdf: Lower Bound, Upper Bound)."),
+{id:"b1",s:4,t:"1. What is a binomial?",h:"<p>A binomial counts <b>how many successes</b> you get in a <b>fixed number</b> of tries. Example: Julie shoots 10 free throws and we count her makes. We write X ~ Binom(n, p), here Binom(10, 0.8).</p><div class=box>Check <b>BINS</b>:<br><b>B</b>inary: each try is success or failure<br><b>I</b>ndependent tries<br><b>N</b>umber of tries is fixed<br><b>S</b>ame chance p every try</div><p>Sampling without replacement is still okay if the sample is less than 10% of the population (the 10% condition).</p><table><tr><th></th><th>Binomial</th><th>Geometric</th></tr><tr><td>Counts</td><td>successes in n tries</td><td>tries until the first success</td></tr><tr><td>n fixed?</td><td>yes</td><td>no</td></tr><tr><td>Example</td><td>makes in 10 shots</td><td>which shot is the first make</td></tr></table><p class=warn><b>Watch out:</b> “exactly 3 successes in 10 tries” is binomial. “first success on try 3” is geometric.</p>"},
+{id:"b2",s:4,t:"2. The formula",h:"<p>To get exactly k successes in n tries, you need three things: pick which tries are the successes, all of those succeed, and all of the rest fail.</p><div class=box>P(X = k) = C(n, k) · p<sup>k</sup> · q<sup>n−k</sup><br>C(n, k) = n! ÷ (k! (n−k)!)</div><p><b>C(n, k)</b> = the number of ways to place the k successes among n tries. <b>p<sup>k</sup></b> = the k successes. <b>q<sup>n−k</sup></b> = the failures.</p><details><summary>Worked example</summary>3 makes in 4 shots, p = 0.8. C(4, 3) = 4. So P = 4 × 0.8<sup>3</sup> × 0.2 = 4 × 0.512 × 0.2 = 0.4096.</details><p class=calc><b>TI-Nspire CX II:</b> C(n, k) is nCr under Menu → Probability → Combinations. Or skip the formula and use Binomial Pdf (page 5).</p>"},
+{id:"b3",s:4,t:"3. Mean and standard deviation",h:"<p>The mean is the average number of successes you’d expect. It’s just n times p. The standard deviation measures how much the count usually varies.</p><div class=box>μ = np<br>σ = √(npq)</div><details><summary>Worked example</summary>Julie: n = 10, p = 0.8. μ = 10(0.8) = 8 makes. σ = √(10 × 0.8 × 0.2) = √1.6 ≈ 1.265.</details><p class=warn><b>Watch out:</b> “Expected number” questions only need np. No probability calculation.</p>"},
+{id:"b4",s:4,t:"4. Translating the wording",h:"<p>Most mistakes come from the wording. Turn the phrase into an inequality on X first, then calculate.</p><table><tr><th>Phrase</th><th>Means</th></tr><tr><td>exactly k</td><td>X = k</td></tr><tr><td>at most k</td><td>X ≤ k</td></tr><tr><td>less than k</td><td>X ≤ k − 1</td></tr><tr><td>at least k</td><td>X ≥ k</td></tr><tr><td>more than k</td><td>X ≥ k + 1</td></tr><tr><td>between a and b, inclusive</td><td>a ≤ X ≤ b</td></tr><tr><td>between a and b, exclusive</td><td>a + 1 ≤ X ≤ b − 1</td></tr></table><details><summary>Worked example</summary>“At least 7 of 10 shots.” X ≥ 7. Either find P(X ≥ 7) directly, or use 1 − P(X ≤ 6). Both give 0.879 when p = 0.8.</details><p class=warn><b>Watch out:</b> “less than 6” stops at 5, not 6.</p>"},
+{id:"b5",s:4,t:"5. Using the TI-Nspire",h:"<p>Open a Calculator page, then press Menu → Probability → Distributions.</p><table><tr><th>Use</th><th>Fill in</th></tr><tr><td><b>Binomial Pdf</b>: exactly k</td><td>Num Trials = n, Prob Success = p, X Value = k</td></tr><tr><td><b>Binomial Cdf</b>: a range</td><td>Num Trials, Prob Success, Lower Bound, Upper Bound</td></tr></table><div class=box>exactly k: Pdf with X Value k<br>at most k: Cdf with lower 0, upper k<br>at least k: Cdf with lower k, upper n<br>between a and b: Cdf with lower a, upper b</div><p class=calc><b>Shortcut:</b> because you can type both bounds, “at least” needs no “1 − …” step. Julie, at least 7 of 10 (p = 0.8): lower 7, upper 10 → 0.879.</p><p>Use the interactive calculator on the next page to practice and check your setup.</p>"},
+{id:"b6",s:4,t:"6. Normal approximation",h:"<p>When n is large, a binomial’s bar chart looks like a bell curve, so you can use the Normal model instead. You may do this only if you expect at least 10 successes and at least 10 failures.</p><div class=box>Check: np ≥ 10 and nq ≥ 10<br>Then X ≈ Normal(μ = np, σ = √(npq))</div><p>Because binomial counts are whole numbers, your class shifts the boundary by 0.5 (continuity correction): “more than 30” (X ≥ 31) starts at 30.5; “at most 35” ends at 35.5.</p><details><summary>Worked example</summary>65% of 50 owners favor drug testing. np = 32.5 and nq = 17.5, both ≥ 10, so the approximation works. μ = 32.5, σ = √(50 × 0.65 × 0.35) ≈ 3.373. P(X &gt; 30) = Normal Cdf with lower 30.5, upper 1E99 → 0.723.</details><p class=calc><b>TI-Nspire CX II:</b> Menu → Probability → Distributions → Normal Cdf. Fields: Lower Bound, Upper Bound, μ, σ. For “no upper limit,” type 1E99 (or the ∞ symbol).</p><p class=warn><b>Watch out:</b> if np or nq is under 10, use the exact binomial instead.</p>"},
+{id:"bcalc",s:4,t:"Binomial calculator",h:""},
+{id:"bquiz",s:4,t:"Binomial quiz",h:""},
+{id:"fs",s:5,t:"Formula sheet",h:"<table><tr><th>Topic</th><th>Formula</th></tr><tr><td>Complement</td><td>P(not A) = 1 − P(A)</td></tr><tr><td>Addition</td><td>P(A or B) = P(A) + P(B) − P(A and B)</td></tr><tr><td>Conditional</td><td>P(B | A) = P(A and B) ÷ P(A)</td></tr><tr><td>Multiplication</td><td>P(A and B) = P(A) · P(B | A); independent: P(A) · P(B)</td></tr><tr><td>Expected value</td><td>E(X) = Σ x·P(x)</td></tr><tr><td>Variance</td><td>Σ (x − μ)²·P(x); SD = √Var</td></tr><tr><td>Sums</td><td>E(X ± Y) = E(X) ± E(Y); Var(X ± Y) = Var(X) + Var(Y)</td></tr><tr><td>Geometric</td><td>P(X = k) = q<sup>k−1</sup>p; mean 1/p</td></tr><tr><td>Binomial</td><td>P(X = k) = C(n,k)p<sup>k</sup>q<sup>n−k</sup>; μ = np; σ = √(npq)</td></tr><tr><td>Normal approx.</td><td>np ≥ 10 and nq ≥ 10</td></tr></table>"},
+{id:"which",s:5,t:"Which model do I use?",h:"<ol><li><b>Counting successes in a fixed number of tries?</b> Binomial.</li><li><b>Waiting for the first success?</b> Geometric.</li><li><b>Large n binomial with np ≥ 10 and nq ≥ 10?</b> Normal approximation is allowed.</li><li><b>Combining events (and, or, given)?</b> Use the rules: complement, addition, multiplication, conditional, tree.</li><li><b>Total or difference of random amounts?</b> Add the means and the variances. If each is Normal, the total is Normal.</li></ol>"},
+{id:"ti",s:5,t:"TI-Nspire cheat sheet",h:"<p class=calc>Calculator page → Menu → Probability → Distributions:</p><table><tr><th>Need</th><th>Function (fields)</th></tr><tr><td>Exactly k, binomial</td><td>Binomial Pdf (Num Trials, Prob Success, X Value)</td></tr><tr><td>Range, binomial</td><td>Binomial Cdf (Num Trials, Prob Success, Lower Bound, Upper Bound)</td></tr><tr><td>Geometric</td><td>Geometric Pdf (Prob Success, X Value) / Geometric Cdf (Prob Success, Lower, Upper)</td></tr><tr><td>Normal probability</td><td>Normal Cdf (Lower Bound, Upper Bound, μ, σ)</td></tr><tr><td>Normal cutoff</td><td>Inverse Normal (Area, μ, σ)</td></tr><tr><td>C(n, k)</td><td>Menu → Probability → Combinations</td></tr><tr><td>Simulation</td><td>Menu → Probability → Random (for example randBin, randInt)</td></tr><tr><td>E(X) of a table</td><td>Lists &amp; Spreadsheet: x in one column, P in another, then sum(x·p)</td></tr></table><p>Menu wording can differ slightly by OS version. If something isn’t where I describe it, look in the same Probability menu.</p>"}
+];
+var Q=[
+{q:"Which is a binomial situation?",o:["Count the 6s in 10 rolls of a die","Roll until you get a 6","Measure the heights of 10 students","Draw cards until you get a heart"],a:0,e:"Fixed number of tries (10), counting successes. The others wait for a first success or aren’t yes/no."},
+{q:"Julie makes 80% of her free throws. Which finds P(exactly 8 makes in 10)?",o:["Binomial Pdf: n = 10, p = 0.8, X = 8","Binomial Cdf: n = 10, p = 0.8, upper 8","Geometric Pdf: p = 0.8, X = 8","Normal Cdf with μ = 8"],a:0,e:"“Exactly” uses the Pdf."},
+{q:"P(at least 7 of 10 shots) is the same as…",o:["P(X ≥ 7)","P(X ≤ 7)","P(X &gt; 7)","P(X = 7)"],a:0,e:"At least 7 means 7 or more, and 7 is included."},
+{q:"P(less than 5 successes) means…",o:["P(X ≤ 4)","P(X ≤ 5)","P(X ≥ 5)","P(X &lt; 6)"],a:0,e:"Less than 5 stops at 4."},
+{q:"n = 50 and p = 0.65. What is the mean?",o:["32.5","3.37","50","0.65"],a:0,e:"μ = np = 50 × 0.65 = 32.5."},
+{q:"n = 100 and p = 0.15. What is σ?",o:["3.571","12.75","15","0.357"],a:0,e:"√(100 × 0.15 × 0.85) = √12.75 ≈ 3.571."},
+{q:"Can you use the Normal approximation for n = 20, p = 0.3?",o:["No, np = 6 is less than 10","Yes, n is at least 20","Yes, p is under 0.5","No, p must be 0.5"],a:0,e:"You need np ≥ 10 and nq ≥ 10. Here np = 6."},
+{q:"A shop sells a magazine to 15% of customers. P(first sale is the 8th customer)?",o:["Geometric: 0.85⁷ × 0.15","Binomial Pdf with n = 8","Binomial: 8 × 0.15","1 − 0.85⁸"],a:0,e:"Waiting for the first success is geometric: q<sup>k−1</sup>p."}
+];
+var $=function(s){return document.querySelector(s)};
+var done={};try{done=JSON.parse(localStorage.getItem("apd")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("apd",JSON.stringify(done))}catch(e){}}
+function buildNav(cur){var h="<h1>Unit 4: Probability</h1><small>AP Statistics</small><div class=bar><i style='width:"+Math.round(100*Object.keys(done).filter(function(k){return done[k]}).length/P.length)+"%'></i></div>";
+SEC.forEach(function(n,i){h+="<h3>"+n+"</h3>";P.forEach(function(p){if(p.s==i)h+="<a href='#"+p.id+"'"+(p.id==cur?" class=on":"")+"><span>"+p.t+"</span>"+(done[p.id]?"<b>✓</b>":"")+"</a>"})});$("#nav").innerHTML=h}
+function pmf(n,p){var q=1-p,a=[Math.pow(q,n)];for(var k=1;k<=n;k++)a[k]=a[k-1]*(n-k+1)/k*p/q;return a}
+function calc(){var n=Math.round(+$("#n").value),p=+$("#p").value,m=$("#m").value,k=Math.round(+$("#k").value),k2=Math.round(+$("#k2").value);
+$("#k2l").style.display=m=="btw"?"flex":"none";
+if(!(n>=1&&n<=100&&p>0&&p<1)){$("#o").innerHTML="<p class=warn>Use n from 1 to 100 and p strictly between 0 and 1.</p>";return}
+var lo,hi;if(m=="eq"){lo=hi=k}else if(m=="le"){lo=0;hi=k}else if(m=="lt"){lo=0;hi=k-1}else if(m=="ge"){lo=k;hi=n}else if(m=="gt"){lo=k+1;hi=n}else{lo=k;hi=k2}
+lo=Math.max(lo,0);hi=Math.min(hi,n);var a=pmf(n,p),s=0,mx=Math.max.apply(null,a);for(var i=lo;i<=hi;i++)s+=a[i];
+var cmd=lo==hi?"Binomial Pdf: Num Trials "+n+", Prob Success "+p+", X Value "+lo:"Binomial Cdf: Num Trials "+n+", Prob Success "+p+", Lower Bound "+lo+", Upper Bound "+hi;
+var bars=a.map(function(v,i){return"<i class='"+(i>=lo&&i<=hi?"in":"")+"' style='height:"+(100*v/mx)+"%' title='"+i+"'></i>"}).join("");
+$("#o").innerHTML="<div class=res>"+(lo>hi?"0 (empty range)":s.toFixed(4))+"</div><p>Means X from "+lo+" to "+hi+". Mean np = "+(n*p).toFixed(2)+", SD √(npq) = "+Math.sqrt(n*p*(1-p)).toFixed(3)+"</p><p class=calc><b>Nspire entry:</b> "+cmd+"</p><div class=ch>"+bars+"</div><small>Bars show X = 0 to "+n+". Shaded = included.</small>"}
+function quiz(){var h="<p>Eight questions. Tap an answer to see why.</p><div id=sc></div>";Q.forEach(function(x,i){h+="<div class=q data-i="+i+"><b>"+(i+1)+". "+x.q+"</b>"+x.o.map(function(o,j){return"<button data-j="+j+">"+o+"</button>"}).join("")+"<p class=ex></p></div>"});return h}
+var score={};
+function show(){var id=location.hash.slice(1)||P[0].id,pgx=P.filter(function(p){return p.id==id})[0]||P[0];buildNav(pgx.id);
+var h="<h2>"+pgx.t+"</h2>";
+if(pgx.id=="bcalc"){h+="<p>Pick a wording, enter the numbers, and see the answer, the matching Nspire entry, and the bars it covers.</p><div class=f><label>n<input id=n type=number value=10 min=1 max=100></label><label>p<input id=p type=number value=0.8 step=0.01 min=0 max=1></label><label>Wording<select id=m><option value=eq>exactly k</option><option value=le>at most k</option><option value=lt>less than k</option><option value=ge selected>at least k</option><option value=gt>more than k</option><option value=btw>between k and k2 (inclusive)</option></select></label><label>k<input id=k type=number value=7></label><label id=k2l style='display:none'>k2<input id=k2 type=number value=9></label></div><div id=o></div>"}
+else if(pgx.id=="bquiz")h+=quiz();else h+=pgx.h;
+h+="<br><button class=done id=dn>"+(done[pgx.id]?"Marked done ✓ (tap to undo)":"Mark as done")+"</button>";
+$("#main").innerHTML=h;$("#nav").classList.remove("open");window.scrollTo(0,0);
+if(pgx.id=="bcalc"){document.querySelectorAll(".f input,.f select").forEach(function(e){e.addEventListener("input",calc)});calc()}
+$("#dn").onclick=function(){done[pgx.id]=!done[pgx.id];save();show()}}
+document.addEventListener("click",function(e){var b=e.target;if(b.id=="menu")$("#nav").classList.toggle("open");
+var q=b.closest&&b.closest(".q");if(q&&b.dataset.j!==undefined&&!q.dataset.ok){var x=Q[+q.dataset.i],j=+b.dataset.j;q.dataset.ok=1;b.className=j==x.a?"r":"w";if(j!=x.a)q.querySelectorAll("button")[x.a].className="r";q.querySelector(".ex").innerHTML=(j==x.a?"Correct. ":"Not quite. ")+x.e;score[q.dataset.i]=j==x.a?1:0;var t=0;for(var k in score)t+=score[k];$("#sc").innerHTML="<p class=res>Score: "+t+" / "+Object.keys(score).length+" answered</p>"}});
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
